@@ -1,11 +1,13 @@
-import {sectorAddress} from './core.js?v=11';
+import {sectorAddress} from './core.js?v=12';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const sectorKey=a=>`${a.section}/${a.kind}/${a.side}`;
 export const addressLabel=(a,number=true)=>{if(a.section==null)return a.grave||'墓所番号未登録';return `${a.section??'不明'}区${a.kind!=null?' '+a.kind+'種':''}${a.side!=null?' '+a.side+'側':''}${number&&a.number!=null?' '+a.number+'番':''}`;};
+const geometryCache=new WeakMap(),sectorCache=new WeakMap();
 export function renderMapSvg({data,view,section,selection,people,records,gps,pointFor,xy,viewport=[800,560]}){
- const path=g=>g.map((p,i)=>`${i?'L':'M'}${xy(p).map(n=>n.toFixed(2)).join(',')}`).join(' ');
- const center=g=>g.reduce((s,p)=>[s[0]+xy(p)[0],s[1]+xy(p)[1]],[0,0]).map(v=>v/g.length);
- const sectors=data.elements.map(e=>({e,a:sectorAddress(e)})).filter(x=>x.a);
+ const geometry=g=>{let cached=geometryCache.get(g);if(!cached||cached.xy!==xy){const points=g.map(xy);cached={xy,path:points.map((p,i)=>(i?'L':'M')+p.map(n=>n.toFixed(2)).join(',')).join(' '),center:points.reduce((s,p)=>[s[0]+p[0],s[1]+p[1]],[0,0]).map(v=>v/points.length)};geometryCache.set(g,cached);}return cached;};
+ const path=g=>geometry(g).path;
+ const center=g=>geometry(g).center;
+ let sectors=sectorCache.get(data.elements);if(!sectors){sectors=data.elements.map(e=>({e,a:sectorAddress(e)})).filter(x=>x.a);sectorCache.set(data.elements,sectors);}
  const color=a=>a.kind===2?{fill:'#dce7ec',ink:'#235578'}:a.kind==='特'?{fill:'#ebe2ca',ink:'#78622b'}:{fill:'#dce5cf',ink:'#2c5439'};
  let svg=`<svg id="map" viewBox="${view.join(' ')}" role="img" aria-label="多磨霊園の区・種・側の地図"><rect x="-4000" y="-4000" width="10000" height="10000" fill="#e9ebdf"/>`;
  svg+=data.elements.filter(e=>e.tags?.landuse==='cemetery').map(e=>`<path d="${path(e.geometry)} Z" fill="#d5dfca" stroke="#b6c5ac" stroke-width=".5" vector-effect="non-scaling-stroke"/>`).join('');
