@@ -1,4 +1,4 @@
-import {sectorAddress} from './core.js?v=10';
+import {sectorAddress} from './core.js?v=11';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const sectorKey=a=>`${a.section}/${a.kind}/${a.side}`;
 export const addressLabel=(a,number=true)=>{if(a.section==null)return a.grave||'墓所番号未登録';return `${a.section??'不明'}区${a.kind!=null?' '+a.kind+'種':''}${a.side!=null?' '+a.side+'側':''}${number&&a.number!=null?' '+a.number+'番':''}`;};
@@ -21,3 +21,4 @@ export function renderMapSvg({data,view,section,selection,people,records,gps,poi
  if(gps){const [x,y]=xy(gps);svg+=`<circle cx="${x}" cy="${y}" r="${Math.min(80,(gps.accuracy||10)/2.4)}" fill="#468ccc22" stroke="#468ccc66"/><circle cx="${x}" cy="${y}" r="${size*.6}" fill="#327cc1" stroke="white" stroke-width="${size*.15}"/>`;}
  return svg+'</svg>';
 }
+
