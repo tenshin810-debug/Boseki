@@ -1,0 +1,18 @@
+地図データ © OpenStreetMap contributors
+取得日: 2026-12-02
+出典: https://api.openstreetmap.org/api/0.6/map
+ライセンス: Open Database License 1.0 (ODbL)
+https://opendatacommons.org/licenses/odbl/1-0/
+https://www.openstreetmap.org/copyright
+
+public/data/map.json は取得したOSMデータの抽出・変換データベースであり、ODbL 1.0で提供します。
+元のOSM way ID、tags、WGS84のgeometryを保持し、多磨霊園の区・種・側形式のnameからsectionを導出しています。
+周辺墓地の単一番号にはsectionを付与していません。全26区の側単位の形状が存在しますが、現地精度・道路の通行可否は保証しません。
+アプリ上の区画番号の配置は側ポリゴンの重心の概略位置です。境界を測量したデータではありません。
+地図データを改変して公開する場合は同じODbLライセンスを適用し、帰属表示とデータ提供を維持してください。
+このライセンスは個人の訪問記録・写真・メモには適用されません。
+
+SheetJS Community Edition 0.20.3
+https://sheetjs.com/
+https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js
+Apache License 2.0 (同梱 SHEETJS-LICENSE.txt)
